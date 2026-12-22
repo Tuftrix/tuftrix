@@ -10,7 +10,7 @@ header,.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5
 h1,h2,h3{font:normal clamp(56px,7.7vw,140px)/.96 Georgia;letter-spacing:-.06em;margin:26px 0}em{color:var(--wine)}p{max-width:440px;margin:24px 0}small{font:bold 11px/1.6 Arial;letter-spacing:.17em;text-transform:uppercase}header figure{margin:0;position:relative}header img{width:100%;display:block;transform:rotate(-6deg);filter:drop-shadow(0 24px 16px #461d1126)}figure span{position:absolute;bottom:2%;right:2%;background:#efad51;color:#451919;border-radius:50%;padding:30px 17px;text-align:center;font:italic 23px Georgia;transform:rotate(12deg)}
 #story{background:#511a20;color:#fff4e5}.sticky{position:sticky;top:14vh;height:72vh;overflow:hidden;border-radius:48% 48% 8px 8px}.sticky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .65s,transform 1s;opacity:0;transform:scale(1.09)}.sticky img.active{opacity:1;transform:none}section{min-height:76vh;display:flex;flex-direction:column;justify-content:center}section small{color:#ffc887}h2{font-size:clamp(48px,6.5vw,110px)}
 #work,#quote{padding:8vw 5vw;scroll-margin-top:70px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:40px}.piece{align-self:start}.piece:nth-child(even){margin-top:6vw}.piece img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:12px;transition:transform .6s}.piece button{padding:0;background:none;overflow:hidden;border-radius:12px;display:block;width:100%}.piece button:hover img{transform:scale(1.035)}h3{font-size:clamp(26px,3vw,56px);margin:18px 0}.thumbs{display:flex;gap:8px}.thumbs button{max-width:64px}.thumbs button:hover{outline:2px solid var(--wine)}
-#quote{background:#f2dfcd;align-items:start;min-height:0}.form{background:white;padding:24px;border-radius:18px}iframe{min-height:780px;width:100%;border:0}footer{padding:5vw;background:var(--wine);color:white;font-size:14px}dialog{background:#241719;color:white;border:none;padding:12px;border-radius:18px}dialog::backdrop{background:#211013df}dialog img{display:block;max-width:86vw;max-height:72vh;margin-bottom:12px}
+#quote{background:#f2dfcd;align-items:start;min-height:0}.form{background:white;padding:24px;border-radius:18px}iframe{margin-top:20px;height:85svh;min-height:700px;width:100%;border:0}footer{padding:5vw;background:var(--wine);color:white;font-size:14px}dialog{background:#241719;color:white;border:none;padding:12px;border-radius:18px}dialog::backdrop{background:#211013df}dialog img{display:block;max-width:86vw;max-height:72vh;margin-bottom:12px}
 @media(max-width:730px){header,.pair,.gallery{grid-template-columns:1fr}header{padding:12vw 6vw}header figure{max-width:80%;margin:auto}nav{gap:10px}nav img{width:76px}nav .cta{padding:11px 14px}.sticky{top:68px;height:39svh;z-index:1;background:#511a20;border-radius:8px}section{min-height:65svh;justify-content:end;padding-bottom:9vh}section h2{font-size:44px;margin:12px 0}section p{margin:0}.gallery{gap:42px}.piece:nth-child(even){margin:0}.form{padding:12px}#story{display:block}#quote{padding:60px 4vw}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}@supports(animation-timeline:view()){.piece{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 65%}@keyframes rise{from{opacity:.2;transform:translateY(55px) rotate(-2deg)}}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -45,8 +45,8 @@ details p{max-width:640px}
 <details><summary>How do I choose the size?</summary><p>Mark out the space with masking tape and measure the widest and tallest points in centimetres. For an irregular shape, include the tips and outer edges.</p></details>
 <details><summary>Can I order for a specific date?</summary><p>Include the date in your request. I’ll check the time needed for tufting, drying, finishing and delivery before confirming the order.</p></details></div>
 <div id="quote" class="pair"><div><small>Commissions / UK</small><h2>What’s<br><em>your idea?</em></h2><p>Send your artwork, preferred dimensions and any date you have in mind. I’ll confirm the design, price and timing before you commit.</p><p>For logos and artwork, please use designs you own or have permission to reproduce.</p><a href="https://tally.so/r/mJ8aWX" target="_blank" rel="noopener">Open the quote form directly ↗</a></div>
-<div class="form"><p>Load the form here to share your project details with Tuftrix via Tally.</p><button id="load">Load quote form</button></div></div>
-<footer><b>© Tuftrix</b><a href="https://www.instagram.com/tuftrix/">Instagram</a><a href="https://www.tiktok.com/@tuftrix">TikTok</a><a href="https://www.youtube.com/@Tuftrix">YouTube</a><a href="https://www.facebook.com/profile.php?id=61564386923899">Facebook</a><a href="Privacy-Policy/">Privacy</a><a href="Cookie-Policy/">Cookies</a></footer>
+<div class="form"><p>Loading the form connects your browser to Tally, which may use browser storage. You can also <a href="mailto:tuftrixltd@gmail.com">request a quote by email</a>.</p><p><a href="Privacy-Policy/" target="_blank" rel="noopener">Privacy policy ↗</a> · <a href="Cookie-Policy/" target="_blank" rel="noopener">Cookie policy ↗</a></p><button id="load">Load Tally form</button><div id="embed"></div></div></div>
+<footer><b>© Tuftrix</b><a href="https://www.instagram.com/tuftrix/">Instagram</a><a href="https://www.tiktok.com/@tuftrix">TikTok</a><a href="https://www.youtube.com/@Tuftrix">YouTube</a><a href="https://www.facebook.com/profile.php?id=61564386923899">Facebook</a><a href="Privacy-Policy/">Privacy policy</a><a href="Cookie-Policy/">Cookie policy</a></footer>
 <script>
 const q=s=>document.querySelector(s),names=['Charizard','LandG','Break-the-art','ARK','Love','Beroe','Gaara','Golang','LFC','Sharingan'],title=i=>['Charizard','L&G','Break the Art'][i]||names[i],pic=(i,n)=>'images/custom-rug-'+names[i]+'-'+n+'.webp'
 q('.sticky').innerHTML=[1,2,3].map(n=>'<img class="'+(n==1?'active':'')+'" loading="lazy" src="'+pic(0,n)+'" alt="Charizard detail '+n+'">').join('')
@@ -56,6 +56,20 @@ const shot=(i,n)=>'<button onclick="openPic('+(3*i+n-1)+')"><img loading="lazy" 
 q('.gallery').innerHTML=names.map((_,i)=>'<article class="piece">'+shot(i,1)+'<div class="line"><h3>'+title(i)+'</h3><small>'+String(i+1).padStart(2,'0')+' / 10</small></div><div class="thumbs">'+shot(i,2)+shot(i,3)+'</div></article>').join('')
 let cur=0;function openPic(x){cur=(x+30)%30;let i=Math.floor(cur/3);q('dialog img').src=pic(i,cur%3+1);q('dialog span').textContent=title(i)+' · '+(cur%3+1)+'/3';if(!q('dialog').open)q('dialog').showModal()}
 function move(n){openPic(cur+n)}onkeydown=e=>{if(q('dialog').open&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key=='ArrowLeft'?-1:1)}
-q('#load').onclick=()=>{q('.form').innerHTML='<iframe title="Request a quote" src="https://tally.so/embed/mJ8aWX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"></iframe>';let s=document.createElement('script');s.src='https://tally.so/widgets/embed.js';document.head.append(s)}
+q('#load').onclick=()=>{
+ const box=q('#embed'),button=q('#load')
+ if(box.firstChild){
+  if(!confirm('Close the form? Unsaved answers may be lost.'))return
+  box.replaceChildren()
+  button.textContent='Load Tally form'
+  return
+ }
+ const frame=document.createElement('iframe')
+ frame.title='Request a quote'
+ frame.referrerPolicy='no-referrer'
+ frame.src='https://tally.so/embed/mJ8aWX?alignLeft=1&hideTitle=1&transparentBackground=1'
+ box.append(frame)
+ button.textContent='Close form'
+}
 </script></body></html>
 
