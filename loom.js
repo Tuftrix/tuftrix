@@ -1,80 +1,144 @@
-// Project individual strands onto a tilted loom. Draw only as the scroll position changes.
+// The gallery photograph supplies both the traced pattern and the finished pile.
 const canvas=q('#loom'),ctx=canvas.getContext('2d'),story=q('#story')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const colors=['#f7bc73','#ffeaac','#ed7148','#b33736','#632139','#211d37']
-const rows=84,cols=100,tufts=[]
-for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
- const x=i/cols,y=j/rows
- let c=(x-.65)**2+((y-.34)*.84)**2<.024?1:0
- if(y>.44+.1*Math.sin(6*x+4))c=2
- if(y>.53+.12*Math.sin(6*x))c=3
- if(y>.71+.12*Math.cos(5*x+1))c=4
- if(y>.87+.09*Math.sin(7*x+1))c=5
- tufts.push({x:i-49.5,y:j-41.5,c,r:Math.random(),s:Math.random(),order:j*cols+(j%2?99-i:i)})
+const W=1400, mid=W/2, radius=590
+canvas.width=canvas.height=W
+function layer(){
+ const c=document.createElement('canvas')
+ c.width=c.height=W
+ return c.getContext('2d')
 }
+const cloth=layer(),pile=layer(),guide=layer()
+const source=new Image()
+let ready=false
 const clamp=x=>Math.max(0,Math.min(1,x))
+const smooth=x=>clamp(x)**2*(3-2*clamp(x))
+function line(g,color,width,...p){
+ g.strokeStyle=color;g.lineWidth=width;g.beginPath()
+ for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1])
+ g.stroke()
+}
+function metal(g,x,y,w,h,stops){
+ let fill=g.createLinearGradient(x,y,x,y+h)
+ stops.forEach((s,i)=>fill.addColorStop(i/(stops.length-1),s))
+ g.fillStyle=fill;g.fillRect(x,y,w,h)
+}
+const chrome=['#565558','#fffdf0','#adb0b0','#454048','#b3b2a7']
+function bolt(g,x,y,r){
+ g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#363035';g.fill()
+ g.beginPath();g.arc(x-1,y-1,r*.8,0,7);g.fillStyle='#dad4be';g.fill()
+ line(g,'#494449',2,x-r*.5,y+r*.4,x+r*.4,y-r*.5)
+}
+function prepare(){
+ const g=cloth
+ g.fillStyle='#ebddc5';g.fillRect(50,50,1300,1300)
+ for(let n=60;n<1340;n+=5){
+  line(g,'#96714d48',1.6,n,60,n,1340)
+  line(g,'#835e4344',1,60,n,1340,n)
+  line(g,'#fff9ddaf',1,n+2,60,n+2,1340)
+ }
+ g.save();g.translate(mid,mid)
+ for(let n=0;n<4;n++){
+  metal(g,-663,-663,1326,55,['#f7cc90','#bc7546','#de9b61','#9c5031','#603023'])
+  for(let j=0;j<65;j++){
+   const x=Math.random()*1320-660,y=-659+Math.random()*44
+   line(g,'#763d2544',Math.random()*2,x,y,Math.min(660,x+Math.random()*560),y+Math.random()*3)
+  }
+  for(let x=-581;x<600;x+=22)bolt(g,x,-618,4)
+  metal(g,-662,-663,91,27,chrome);bolt(g,-642,-649,9);bolt(g,-590,-649,7)
+  g.rotate(Math.PI/2)
+ }
+ g.restore()
+ // Calibrated against the 3024px square original, avoiding the floor and fabric tag.
+ pile.save();pile.beginPath();pile.arc(mid,mid,radius,0,Math.PI*2);pile.clip()
+ pile.drawImage(source,20/520*source.width,26/520*source.height,474/520*source.width,471/520*source.height,110,110,1180,1180)
+ pile.restore()
+ pile.beginPath();pile.arc(mid,mid,radius-4,0,7);pile.strokeStyle='#17161b';pile.lineWidth=13;pile.stroke()
+ for(let i=0;i<10000;i++){
+  let a=i*.002,r=radius+Math.random()*5
+  line(pile,'#16151ade',1.5,mid+(radius-4)*Math.cos(a),mid+(radius-4)*Math.sin(a),mid+r*Math.cos(a),mid+r*Math.sin(a))
+ }
+ const raw=pile.getImageData(0,0,W,W),pixels=raw.data
+ // Thin ink contours on the open weave. Leave all photographic texture in the final layer.
+ for(let i=0;i<pixels.length;i+=4){
+  let lum=(pixels[i]+2*pixels[i+1]+pixels[i+2])/4
+  let edge=Math.abs(lum-pixels[i+16])+Math.abs(lum-pixels[i+W*16])
+  pixels[i+3]=pixels[i+3]*Math.min(.68,(lum<48?.38:.035)+Math.max(0,edge-125)/350)
+  pixels[i]=73;pixels[i+1]=39;pixels[i+2]=46
+ }
+ guide.putImageData(raw,0,0)
+ ready=true;schedule()
+}
+function gun(x,y,t){
+ const g=ctx,angle=Math.atan2(mid-y,mid-x)
+ g.save();g.translate(x,y);g.rotate(angle);g.scale(.94,.94)
+ g.shadowColor='#26131c80';g.shadowBlur=16;g.shadowOffsetY=12
+ g.fillStyle='#26232a';g.fillRect(104,-42,228,84)
+ g.shadowColor='transparent'
+ metal(g,0,-6,119,12,chrome)
+ metal(g,15,-19,116,8,chrome);metal(g,11,10,130,8,chrome)
+ metal(g,62,-27,18,55,chrome)
+ metal(g,109,-44,145,88,['#f99f52','#ee6238','#b02e18','#681621'])
+ for(let i=0;i<5;i++)line(g,'#632421',6,128+i*12,-23,121+i*12,19)
+ metal(g,252,-48,76,96,['#39343a','#62606a','#17161b','#2e272a'])
+ metal(g,330,-32,20,64,chrome)
+ g.save();g.translate(254,30);g.rotate(1.32)
+ metal(g,0,-26,123,52,['#353138','#554648','#241f25'])
+ for(let i=0;i<7;i++)line(g,'#19171b',4,39+i*10,-21,39+i*10,21)
+ g.restore()
+ bolt(g,112,0,8);bolt(g,227,-23,8);bolt(g,227,23,8)
+ g.fillStyle='#fff1da';g.font='italic 20px Georgia';g.fillText('Tuftrix',181,9)
+ g.beginPath();g.moveTo(3,0);g.bezierCurveTo(53,-29,100,-70,234,-60)
+ g.bezierCurveTo(430,-48,350+Math.sin(t*12)*180,-480,1450,-480)
+ g.strokeStyle='#4e2119';g.lineWidth=9;g.stroke();g.strokeStyle='#ffc480';g.lineWidth=5;g.stroke()
+ g.restore()
+}
 function draw(t){
- const a=-.35+.55*t,ca=Math.cos(a),sa=Math.sin(a),tilt=.92-.35*Math.sin(t*Math.PI)
- const depth=Math.sqrt(1-tilt*tilt)
- function pt(x,y,z=0){
-  let u=x*ca-y*sa,v=y*ca+x*sa,k=7.3/(1-(v*depth+z*tilt)/350)
-  return [550+u*k,521+(v*tilt-z*depth)*k]
+ const g=ctx
+ g.clearRect(0,0,W,W)
+ const end=smooth((t-.81)/.15)
+ g.globalAlpha=1-end;g.drawImage(cloth.canvas,0,0);g.drawImage(guide.canvas,0,0);g.globalAlpha=1
+ const progress=clamp((t-.055)/.76)
+ const steps=42,pos=progress*steps,row=Math.floor(pos),h=1180/steps,y=110+h*row
+ const span=Math.sqrt(Math.max(0,radius**2-(y+h/2-mid)**2))
+ const x=mid+span*(row%2?1:-1)*Math.cos(Math.PI*(pos-row))
+ g.save()
+ if(progress<1){
+    // A fringe of uneven loop tips follows the working row.
+  g.beginPath();g.moveTo(0,0)
+  for(let a=0;a<=W;a+=2){
+   const length=(row%2?a-x:x-a)
+   const fuzz=3*Math.sin(a*13)+2*Math.sin(a*31.4)+1.8*Math.cos(a*.74)
+   g.lineTo(a,y+fuzz+h*smooth(.5+length/22))
+  }
+  g.lineTo(W,0);g.closePath()
+  g.clip()
  }
- function line(pts,color,w){
-  ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath()
-  for(let p of pts)ctx.lineTo(...p)
-  ctx.stroke()
- }
- ctx.clearRect(0,0,1100,1050)
- ctx.lineJoin=ctx.lineCap='round'
- let corners=[[-52,-44],[52,-44],[52,44],[-52,44],[-52,-44]]
- let rim=corners.map(p=>pt(...p))
- ctx.shadowColor='#18041199';ctx.shadowBlur=52;ctx.shadowOffsetY=43
- line(rim,'#ce915d',32);ctx.fillStyle='#edddbf';ctx.fill()
- ctx.shadowColor='transparent';ctx.shadowOffsetY=ctx.shadowBlur=0
- line(rim,'#ffce91',18)
- for(let i=-50;i<=50;i++)line([pt(i,-42),pt(i,42)],'#a7825940',1)
- for(let j=-42;j<=42;j++)line([pt(-50,j),pt(50,j)],'#a7825950',1)
- const end=Math.floor(clamp((t-.03)/.83)*tufts.length)
- let tip
- for(const {x,y,c,r,s,order} of tufts){
-  const [u,v]=pt(x,y)
-  if(order>=end){ctx.fillStyle=colors[c]+'55';ctx.fillRect(u-3,v-3,6,6);continue}
-  const [h,k]=pt(x+(r-.5)*.7,y,2+s*1.2)
-  ctx.fillStyle='#462022';ctx.fillRect(u-4,v-4,8,8)
-  ctx.fillStyle=colors[c];ctx.fillRect(h-4.6,k-4,9.2,9+v-k)
-  ctx.fillStyle='rgba(42,10,12,'+r*.22+')';ctx.fillRect(h-4,k-3,7,11)
-  ctx.fillStyle='rgba(255,251,222,'+s*.52+')';ctx.fillRect(h-3,k-3,2,6)
-  if(order===end-1)tip=[h,k]
- }
- if(tip&&t<.86){
-  const [x,y]=tip
-  ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-90,y-190,920,330,1120,90)
-  ctx.strokeStyle='#ffcc79';ctx.lineWidth=6;ctx.stroke()
-  line([tip,[x+63,y-88]],'#514b54',17)
-  line([tip,[x+63,y-88]],'#e9e8e1',9)
-  line([[x+49,y-69],[x+105,y-145]],'#351626',55)
-  line([[x+49,y-69],[x+105,y-145]],'#ec7039',44)
-  line([[x+45,y-83],[x+89,y-144]],'#ffb26c',6)
- }
+ g.drawImage(pile.canvas,0,0);g.restore()
+ if(progress>0&&progress<1)gun(x,y+h/2,t)
+ canvas.style.transform='perspective(1400px) rotateX('+((1-end)*(12+5*Math.sin(t*6)))+'deg) rotateZ('+((1-end)*(-6+10*t))+'deg) scale('+(1+end*.12)+')'
 }
-let queued=false,last=-1,animate=!reduced.matches
-function toggleMotion(on){
- animate=on
- q('#motion').textContent=on?'Pause animation':'Enable scroll animation'
- schedule()
-}
-q('#motion').onclick=()=>toggleMotion(!animate)
-toggleMotion(animate)
+let queued=false,last=-1,target=0,shown=null
 function render(){
  queued=false
  q('#thread').style.transform='scaleX('+scrollY/(document.documentElement.scrollHeight-innerHeight)+')'
- let box=story.getBoundingClientRect(),t=!animate?1:clamp((innerHeight*.42-box.top)/(box.height-innerHeight*.28))
- let step=Math.round(t*300)
- if(step!==last){last=step;draw(step/300)}
+ const box=story.getBoundingClientRect()
+ if(!ready)return
+ const mobile=innerWidth<=730
+ target=reduced.matches?1:clamp((innerHeight*.27-box.top)/(box.height-innerHeight*(mobile ? .86 : .70)))
+ if(shown===null||reduced.matches||box.bottom<0||box.top>innerHeight)shown=target
+ const delta=target-shown
+ shown=Math.abs(delta)<.00015?target:shown+delta*.13
+ if(shown!==last){draw(shown);last=shown}
+ if(shown!==target)schedule()
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(render)}}
-addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);reduced.addEventListener('change',()=>toggleMotion(!reduced.matches));render()
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule)
+reduced.addEventListener('change',schedule)
+source.onload=prepare
+source.onerror=()=>{canvas.replaceWith(Object.assign(new Image(),{src:pic(0,2),alt:'Detail of the Charizard rug'}))}
+source.src=pic(0,1)
+schedule()
 const grid=q('#pieces')
 let active=0
 function selectPiece(i){
@@ -102,4 +166,3 @@ function swipe(el,fn){
 }
 swipe(q('#views'),n=>selectPiece(active+n))
 swipe(q('dialog img'),move)
-

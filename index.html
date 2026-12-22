@@ -58,15 +58,29 @@ canvas{width:100%;height:100%;object-fit:contain;min-height:0}
 .controls{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){#work img{transition:none}}
-#motion{position:absolute;bottom:0;background:#321819;color:#fff0cd;font-size:12px;padding:8px 14px;border:1px solid #dbb29077} </style></head><body>
+#story{grid-template-columns: minmax(0,1.8fr) minmax(0,1fr);gap:3vw;padding:5vw 5vw 5vw 1vw}
+#story .sticky{height:88svh;top:10svh;display:flex;justify-content:center;align-items:center}
+#loom{width:min(100%,86svh);height:auto;aspect-ratio:1;filter:drop-shadow(0 18px 17px #1a061755)}
+#story section{min-height:92svh}
+#story h2{font-size:clamp(44px,5.5vw,100px)}
+#story p{max-width:35ch}
+@media(max-width:730px){
+#story{padding:0 0 10vh}
+#story .sticky{height:min(104vw,51svh);top:62px}
+#loom{width:min(99vw,50svh)}
+#story section{padding:4vh 6vw;min-height:55svh;justify-content:center}
+#story h2{font-size:clamp(32px,9vw,46px);margin:10px 0}
+#story p{font-size:16px}
+}
+@media(max-height:550px) and (min-width:600px){#story{display:grid;grid-template-columns:1fr 1fr}#story .sticky{height:72svh;top:20svh}#loom{width:70svh}#story h2{font-size:33px}} </style></head><body>
 <nav><a href="#"><img src="images/logo-tuftrix-web.webp" alt="Tuftrix"></a><a href="#story">The process</a><a href="#work">The rugs</a><a class="cta" href="#quote">Get a quote ↗</a><div id="thread"></div></nav>
 <header><svg class="yarn" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-22 656 C230 540 373 777 540 592 S465 459 535 544 S990 720 1120 460 S910 52 1080 54 Q1160 42 1240 137"/></svg><div><small>Handmade rugs · UK delivery only</small><h1>Your idea,<br><em>in yarn.</em></h1><p>A sketch, your studio logo, a memory you share. Send me the design and I’ll turn it into a rug you can run your hands over.</p><a class="cta" href="#quote">Request a quote ↗</a><a href="#story">See the process ↓</a></div>
 <figure><img src="images/landing-charizard.webp" alt="Tuftrix Charizard rug"><span>Hand<br>tufted</span></figure></header>
 <div class="pair" id="story">
-<div class="sticky"><canvas id="loom" width="1100" height="1050" role="img" aria-label="An illustrated sunset rug taking shape on a wooden frame"></canvas><button id="motion"></button></div>
-<div><section><small>01 / Sketch</small><h2>Draw the<br>outline.</h2><p>I simplify your artwork into shapes that will hold their detail in yarn, then trace the design onto stretched cloth.</p></section>
-<section><small>02 / Tuft</small><h2>Fill it with<br>colour.</h2><p>Working from the back of the frame, I guide the tufting gun along each shape. Closely spaced rows give the rug its dense, soft pile.</p></section>
-<section><small>03 / Finish</small><h2>Carve the<br>edges.</h2><p>Once the backing is secure, I trim the surface and carve between colours. Open a close-up below to see the difference.</p><a href="#work">Explore the rugs ↓</a></section></div></div>
+<div class="sticky"><canvas id="loom" width="1100" height="1050" role="img" aria-label="The Tuftrix Charizard rug taking shape, row by row"></canvas></div>
+<div><section><small>Charizard · 01 / Sketch</small><h2>Draw the<br>outline.</h2><p>The curve of each wing, the tiny teeth, the flame at the tail. I trace the design onto tightly stretched cloth.</p></section>
+<section><small>02 / Tuft</small><h2>Fill it with<br>colour.</h2><p>From the back of the frame, I work one yarn colour at a time. Here you can watch the pattern emerge from the front.</p></section>
+<section><small>03 / Finish</small><h2>Carve the<br>edges.</h2><p>I trim the pile and carve along the black outlines so each colour stands out. See the finished Charizard rug from three angles below.</p><a href="#work">Explore the rugs ↓</a></section></div></div>
 <div id="work"><small>Studio collection</small><div class="line"><h2>In the <em>details.</em></h2><a href="#quote">Commission a rug ↗</a></div>
 <div id="pieces" aria-label="Choose a rug"></div>
 <div class="line controls"><div aria-live="polite"><small id="counter"></small><h3 id="pieceName"></h3></div><div><button id="prev" aria-label="Previous rug">←</button> <button id="next" aria-label="Next rug">→</button></div></div>
@@ -100,5 +114,3 @@ q('#load').onclick=()=>{
  button.textContent='Close form'
 }
 </script><script src="loom.js"></script></body></html>
-
-
