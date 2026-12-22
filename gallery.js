@@ -4,12 +4,11 @@ function selectPiece(i){
  active=(i+10)%10
  q('#pieceName').textContent=title(active)
  q('#counter').textContent=String(active+1).padStart(2,'0')+' / 10'
- grid.querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-pressed',j===active))
+ grid.querySelectorAll('a').forEach((el,j)=>el.setAttribute('aria-current',j===active))
  q('#views').innerHTML=[1,2,3].map(n=>'<button aria-label="Enlarge '+title(active)+' photo '+n+'"><img loading="lazy" src="'+pic(active,n)+'" alt="'+title(active)+' rug, view '+n+'"></button>').join('')
  q('#views').querySelectorAll('button').forEach((el,j)=>el.onclick=()=>openPic(active*3+j))
 }
-grid.innerHTML=names.map((_,i)=>'<button title="'+title(i)+'"><img loading="lazy" src="'+pic(i,1)+'" alt="'+title(i)+'"></button>').join('')
-grid.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>selectPiece(i))
+grid.querySelectorAll('a').forEach((el,i)=>el.onclick=e=>{e.preventDefault();selectPiece(i)})
 q('#prev').onclick=()=>selectPiece(active-1)
 q('#next').onclick=()=>selectPiece(active+1)
 selectPiece(0)
