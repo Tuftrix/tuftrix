@@ -14,16 +14,36 @@ h1,h2,h3{font:normal clamp(56px,7.7vw,140px)/.96 Georgia;letter-spacing:-.06em;m
 @media(max-width:730px){header,.pair,.gallery{grid-template-columns:1fr}header{padding:12vw 6vw}header figure{max-width:80%;margin:auto}nav{gap:10px}nav img{width:76px}nav .cta{padding:11px 14px}.sticky{top:68px;height:39svh;z-index:1;background:#511a20;border-radius:8px}section{min-height:65svh;justify-content:end;padding-bottom:9vh}section h2{font-size:44px;margin:12px 0}section p{margin:0}.gallery{gap:42px}.piece:nth-child(even){margin:0}.form{padding:12px}#story{display:block}#quote{padding:60px 4vw}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}@supports(animation-timeline:view()){.piece{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 65%}@keyframes rise{from{opacity:.2;transform:translateY(55px) rotate(-2deg)}}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#story{align-items:start;scroll-margin-top:65px}
+header{overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse at 78% 50%,#f6d8b5,transparent 44%)}
+header figure{pointer-events:none}
+header p{font-size:clamp(16px,1.35vw,22px)}
+header a+a{margin-left:18px;font-size:15px}
+.yarn{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:none;stroke:#dc652e;stroke-width:5;stroke-linecap:round}
+.yarn path{stroke-dasharray:1;stroke-dashoffset:0}
+section:last-child a{color:#ffc887}
+#questions{padding:6vw 5vw;background:#fffdfa}
+details{border-top:1px solid #d8bdae;padding:22px 0}
+summary{font:normal clamp(22px,2.5vw,40px) Georgia;cursor:pointer}
+details p{max-width:640px}
+@media(min-width:731px){header{padding:4vw 7vw}header img{max-height:72svh;object-fit:contain}nav{padding-inline:7vw}}
+@media(max-width:730px){.sticky{top:68px;height:36svh}.yarn{top:35%;height:65%}header{padding-top:7vw;gap:24px}header figure{width:75%}figure span{font-size:16px;padding:20px 13px}header a+a{font-size:13px;margin-left:12px}header .cta{padding:14px 16px}nav a[href="#story"]{display:none}.gallery,#quote{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){header img{animation:spin linear both;animation-timeline:view();animation-range:exit 0% exit 100%}@keyframes spin{to{transform:translateY(15%) rotate(10deg) scale(.87)}}.yarn path{animation:stitch linear both;animation-timeline:view();animation-range:exit 0% exit 90%}@keyframes stitch{to{stroke-dashoffset:-1}}}}
 </style></head><body>
-<nav><a href="#"><img src="images/logo-tuftrix-web.webp" alt="Tuftrix"></a><a href="#work">The rugs</a><a class="cta" href="#quote">Get a quote ↗</a><div id="thread"></div></nav>
-<header><div><small>Custom rugs · Handmade in the UK</small><h1>Your idea,<br><em>in yarn.</em></h1><p>A sketch, your studio logo, a memory you share. Send me the design and I’ll turn it into a rug you can run your hands over.</p><a class="cta" href="#work">Explore ten rugs ↓</a></div>
+<nav><a href="#"><img src="images/logo-tuftrix-web.webp" alt="Tuftrix"></a><a href="#story">The process</a><a href="#work">The rugs</a><a class="cta" href="#quote">Get a quote ↗</a><div id="thread"></div></nav>
+<header><svg class="yarn" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-22 656 C230 540 373 777 540 592 S465 459 535 544 S990 720 1120 460 S910 52 1080 54 Q1160 42 1240 137"/></svg><div><small>Custom rugs · Handmade in the UK</small><h1>Your idea,<br><em>in yarn.</em></h1><p>A sketch, your studio logo, a memory you share. Send me the design and I’ll turn it into a rug you can run your hands over.</p><a class="cta" href="#quote">Request a quote ↗</a><a href="#story">See the process ↓</a></div>
 <figure><img src="images/landing-charizard.webp" alt="Tuftrix Charizard rug"><span>Hand<br>tufted</span></figure></header>
 <div class="pair" id="story"><div class="sticky"></div><div>
 <section><small>01 / The shape</small><h2>Start with<br>a silhouette.</h2><p>Look at the outer edge of this piece. The shape of the design becomes the shape of the rug. We’ll work out which details will read clearly at your chosen size.</p></section>
 <section><small>02 / The colour</small><h2>One colour<br>at a time.</h2><p>I build up each area with a tufting gun, following the lines of the design across a stretched fabric backing.</p></section>
-<section><small>03 / The finish</small><h2>Down to the<br>last strand.</h2><p>Trimming defines the edges between colours. Look closely at the gallery to see how the pile catches light from different angles.</p></section></div></div>
+<section><small>03 / The finish</small><h2>Down to the<br>last strand.</h2><p>Trimming defines the edges between colours. Look closely at the gallery to see how the pile catches light from different angles.</p><a href="#work">See all ten pieces ↓</a></section></div></div>
 <div id="work"><small>Studio archive / 01–10</small><h2>From the <em>frame.</em></h2>Choose a photo to explore the details.<div class="gallery"></div></div>
 <dialog><img alt="Enlarged rug"><div class="line"><button onclick="move(-1)" aria-label="Previous">←</button><span></span><button onclick="move(1)" aria-label="Next">→</button><button onclick="this.closest('dialog').close()">Close ×</button></div></dialog>
+<div id="questions"><small>Before you order</small><h2>Planning your rug</h2>
+<details><summary>How much will my rug cost?</summary><p>Size, colours and carving all affect the price. Send a rough size and budget with your artwork. I can suggest a simpler outline or fewer colours to keep the cost down.</p></details>
+<details><summary>What if I only have a sketch?</summary><p>A clear photo of a drawing is enough to start. Tell me which details matter most so I can keep those prominent in the yarn.</p></details>
+<details><summary>How do I choose the size?</summary><p>Mark out the space with masking tape and measure the widest and tallest points in centimetres. For an irregular shape, include the tips and outer edges.</p></details>
+<details><summary>Can I order for a specific date?</summary><p>Include the date in your request. I’ll check the time needed for tufting, drying, finishing and delivery before confirming the order.</p></details></div>
 <div id="quote" class="pair"><div><small>Commissions / UK</small><h2>What’s<br><em>your idea?</em></h2><p>Send your artwork, preferred dimensions and any date you have in mind. I’ll confirm the design, price and timing before you commit.</p><p>For logos and artwork, please use designs you own or have permission to reproduce.</p><a href="https://tally.so/r/mJ8aWX" target="_blank" rel="noopener">Open the quote form directly ↗</a></div>
 <div class="form"><p>Load the form here to share your project details with Tuftrix via Tally.</p><button id="load">Load quote form</button></div></div>
 <footer><b>© Tuftrix</b><a href="https://www.instagram.com/tuftrix/">Instagram</a><a href="https://www.tiktok.com/@tuftrix">TikTok</a><a href="https://www.youtube.com/@Tuftrix">YouTube</a><a href="https://www.facebook.com/profile.php?id=61564386923899">Facebook</a><a href="Privacy-Policy/">Privacy</a><a href="Cookie-Policy/">Cookies</a></footer>
@@ -38,3 +58,4 @@ let cur=0;function openPic(x){cur=(x+30)%30;let i=Math.floor(cur/3);q('dialog im
 function move(n){openPic(cur+n)}onkeydown=e=>{if(q('dialog').open&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key=='ArrowLeft'?-1:1)}
 q('#load').onclick=()=>{q('.form').innerHTML='<iframe title="Request a quote" src="https://tally.so/embed/mJ8aWX?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"></iframe>';let s=document.createElement('script');s.src='https://tally.so/widgets/embed.js';document.head.append(s)}
 </script></body></html>
+
