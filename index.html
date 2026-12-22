@@ -60,26 +60,30 @@ canvas{width:100%;height:100%;object-fit:contain;min-height:0}
 @media(prefers-reduced-motion:reduce){#work img{transition:none}}
 #story{grid-template-columns: minmax(0,1.8fr) minmax(0,1fr);gap:3vw;padding:5vw 5vw 5vw 1vw}
 #story .sticky{height:88svh;top:10svh;display:flex;justify-content:center;align-items:center}
-#loom{width:min(100%,86svh);height:auto;aspect-ratio:1;filter:drop-shadow(0 18px 17px #1a061755)}
-#story section{min-height:92svh}
+#stage{width:min(100%,86svh);height:auto;aspect-ratio:1;filter:drop-shadow(0 18px 17px #1a061755)}
+#story section{min-height:108svh}
 #story h2{font-size:clamp(44px,5.5vw,100px)}
 #story p{max-width:35ch}
 @media(max-width:730px){
 #story{padding:0 0 10vh}
 #story .sticky{height:min(104vw,51svh);top:62px}
-#loom{width:min(99vw,50svh)}
-#story section{padding:4vh 6vw;min-height:55svh;justify-content:center}
+#stage{width:min(99vw,50svh)}
+#story section{padding:4vh 6vw;min-height:78svh;justify-content:center}
 #story h2{font-size:clamp(32px,9vw,46px);margin:10px 0}
 #story p{font-size:16px}
 }
-@media(max-height:550px) and (min-width:600px){#story{display:grid;grid-template-columns:1fr 1fr}#story .sticky{height:72svh;top:20svh}#loom{width:70svh}#story h2{font-size:33px}} </style></head><body>
+@media(max-height:550px) and (min-width:600px){#story{display:grid;grid-template-columns:1fr 1fr}#story .sticky{height:72svh;top:20svh}#stage{width:70svh}#story h2{font-size:33px}} #stage canvas,#stage img{display:block;width:100%;height:100%;object-fit:contain;opacity:1;position:static;transform:none}
+.pass{position:absolute;bottom:0;background:#37111ee6;color:white;padding:6px 15px;border-radius:9px;font-size:13px;letter-spacing:.03em;min-width:170px;text-align:center}
+.pass div{height:3px;background:#fff4;margin:4px 0}
+.pass i{display:block;height:100%;background:#f4a464}
+</style></head><body>
 <nav><a href="#"><img src="images/logo-tuftrix-web.webp" alt="Tuftrix"></a><a href="#story">The process</a><a href="#work">The rugs</a><a class="cta" href="#quote">Get a quote ↗</a><div id="thread"></div></nav>
 <header><svg class="yarn" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-22 656 C230 540 373 777 540 592 S465 459 535 544 S990 720 1120 460 S910 52 1080 54 Q1160 42 1240 137"/></svg><div><small>Handmade rugs · UK delivery only</small><h1>Your idea,<br><em>in yarn.</em></h1><p>A sketch, your studio logo, a memory you share. Send me the design and I’ll turn it into a rug you can run your hands over.</p><a class="cta" href="#quote">Request a quote ↗</a><a href="#story">See the process ↓</a></div>
 <figure><img src="images/landing-charizard.webp" alt="Tuftrix Charizard rug"><span>Hand<br>tufted</span></figure></header>
 <div class="pair" id="story">
-<div class="sticky"><canvas id="loom" width="1100" height="1050" role="img" aria-label="The Tuftrix Charizard rug taking shape, row by row"></canvas></div>
-<div><section><small>Charizard · 01 / Sketch</small><h2>Draw the<br>outline.</h2><p>The curve of each wing, the tiny teeth, the flame at the tail. I trace the design onto tightly stretched cloth.</p></section>
-<section><small>02 / Tuft</small><h2>Fill it with<br>colour.</h2><p>From the back of the frame, I work one yarn colour at a time. Here you can watch the pattern emerge from the front.</p></section>
+<div class="sticky"><div id="stage"><img src="images/custom-rug-Charizard-1.webp" alt="Charizard rug"></div><div class="pass"><span id="pass">Charizard</span><div><i id="progress"></i></div></div></div>
+<div><section><small>Charizard · 01 / Sketch</small><h2>Trace the<br>outline.</h2><p>Follow the black yarn around the wings, teeth and tail. Scroll to move through the seven colours.</p></section>
+<section><small>02 / Tuft</small><h2>Fill it with<br>colour.</h2><p>I switch yarn for each shade, working from the edge of each shape inwards. This model shows the design from the front while I tuft from the back.</p></section>
 <section><small>03 / Finish</small><h2>Carve the<br>edges.</h2><p>I trim the pile and carve along the black outlines so each colour stands out. See the finished Charizard rug from three angles below.</p><a href="#work">Explore the rugs ↓</a></section></div></div>
 <div id="work"><small>Studio collection</small><div class="line"><h2>In the <em>details.</em></h2><a href="#quote">Commission a rug ↗</a></div>
 <div id="pieces" aria-label="Choose a rug"></div>
@@ -113,4 +117,4 @@ q('#load').onclick=()=>{
  box.append(frame)
  button.textContent='Close form'
 }
-</script><script src="loom.js"></script></body></html>
+</script><script src="gallery.js"></script><script src="stitches.js"></script><script src="tuft.js"></script></body></html>
